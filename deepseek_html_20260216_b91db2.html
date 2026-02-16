@@ -1,0 +1,539 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Regulate & Relate - v4 (School-Based)</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            font-family: 'Arial', sans-serif;
+        }
+        body {
+            background-color: #f0f4f8;
+            margin: 0;
+            padding: 0;
+            display: flex;
+            justify-content: center;
+            min-height: 100vh;
+        }
+        .app-container {
+            max-width: 600px;
+            width: 100%;
+            background-color: white;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+            min-height: 100vh;
+            position: relative;
+        }
+        .screen {
+            display: none;
+            padding: 24px 20px;
+            padding-bottom: 80px;
+        }
+        .screen.active {
+            display: block;
+        }
+        h1 {
+            font-size: 28px;
+            color: #1a2b3c;
+            margin-top: 0;
+            margin-bottom: 8px;
+        }
+        h2 {
+            font-size: 22px;
+            color: #1a2b3c;
+            margin-top: 0;
+            margin-bottom: 8px;
+        }
+        h3 {
+            font-size: 18px;
+            color: #2c3e50;
+            margin: 16px 0 8px 0;
+        }
+        .helper-text {
+            color: #5a6c7e;
+            font-size: 15px;
+            margin-bottom: 20px;
+            border-left: 4px solid #8a9bb5;
+            padding-left: 12px;
+            background-color: #f8fafd;
+            padding: 12px;
+            border-radius: 0 8px 8px 0;
+        }
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(130px, 1fr));
+            gap: 10px;
+            margin-bottom: 16px;
+        }
+        .option {
+            background: white;
+            border: 2px solid #d0dae8;
+            border-radius: 30px;
+            padding: 12px 6px;
+            text-align: center;
+            font-size: 15px;
+            font-weight: 500;
+            color: #1a2b3c;
+            cursor: pointer;
+            transition: all 0.2s;
+            user-select: none;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.02);
+        }
+        .option:hover {
+            background-color: #f0f5ff;
+            border-color: #8a9bb5;
+        }
+        .option.selected {
+            background-color: #d4e1ff;
+            border-color: #2d6cdf;
+            color: #0a1a2c;
+            font-weight: 600;
+            box-shadow: 0 4px 8px rgba(45, 108, 223, 0.2);
+        }
+        .bottom-nav {
+            position: fixed;
+            bottom: 0;
+            max-width: 600px;
+            width: 100%;
+            background: white;
+            border-top: 2px solid #e9edf2;
+            padding: 12px 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 -4px 10px rgba(0,0,0,0.05);
+        }
+        .nav-left, .nav-right {
+            display: flex;
+            gap: 12px;
+        }
+        .button {
+            background-color: #2d6cdf;
+            color: white;
+            padding: 10px 20px;
+            border-radius: 40px;
+            font-weight: 600;
+            font-size: 15px;
+            border: none;
+            cursor: pointer;
+            transition: background 0.2s;
+            box-shadow: 0 2px 6px rgba(45, 108, 223, 0.3);
+            text-align: center;
+            min-width: 80px;
+        }
+        .button:active {
+            transform: scale(0.97);
+        }
+        .button.secondary {
+            background-color: #e0e6ef;
+            color: #1a2b3c;
+            box-shadow: none;
+        }
+        .button:disabled {
+            background-color: #b0c4de;
+            cursor: not-allowed;
+            opacity: 0.5;
+            box-shadow: none;
+        }
+        .summary-panel {
+            background-color: #f0f7ff;
+            border-radius: 16px;
+            padding: 16px;
+            margin: 24px 0;
+            border: 2px dashed #8a9bb5;
+        }
+        .badge {
+            background-color: #2d6cdf;
+            color: white;
+            padding: 6px 12px;
+            border-radius: 30px;
+            font-size: 14px;
+            display: inline-block;
+            margin: 4px;
+        }
+        .footer-note {
+            font-size: 12px;
+            color: #6b7f94;
+            margin-top: 30px;
+            text-align: center;
+        }
+    </style>
+</head>
+<body>
+<div class="app-container">
+    <!-- Home Screen -->
+    <div id="home" class="screen active">
+        <h1>Regulate & Relate</h1>
+        <div class="helper-text">
+            Notice what's happening in your body and mind. This helps you and your teacher understand what you need.
+        </div>
+        <div style="display: flex; flex-direction: column; gap: 12px; margin-top: 30px;">
+            <div class="button" onclick="window.navigateTo('emotion')">Start Check-In</div>
+            <div class="button secondary" onclick="window.navigateTo('simple')">Simple Mode (PECS-style)</div>
+        </div>
+        <div class="footer-note">
+            ⓘ This tool helps you communicate. It is not a diagnosis.
+        </div>
+    </div>
+
+    <!-- Emotion Screen -->
+    <div id="emotion" class="screen">
+        <h2>How are you feeling?</h2>
+        <div class="helper-text">Pick all that fit. It's okay to feel more than one thing.</div>
+
+        <h3>😊 Ready / Regulated</h3>
+        <div class="grid">
+            <div class="option" data-value="Calm">Calm</div>
+            <div class="option" data-value="Focused">Focused</div>
+            <div class="option" data-value="Relaxed">Relaxed</div>
+            <div class="option" data-value="Content">Content</div>
+            <div class="option" data-value="Interested">Interested</div>
+        </div>
+
+        <h3>😴 Low Energy</h3>
+        <div class="grid">
+            <div class="option" data-value="Tired">Tired</div>
+            <div class="option" data-value="Sad">Sad</div>
+            <div class="option" data-value="Bored">Bored</div>
+            <div class="option" data-value="Heavy">Heavy</div>
+            <div class="option" data-value="Disconnected">Disconnected</div>
+        </div>
+
+        <h3>⚡ High Energy</h3>
+        <div class="grid">
+            <div class="option" data-value="Worried">Worried</div>
+            <div class="option" data-value="Frustrated">Frustrated</div>
+            <div class="option" data-value="Anxious">Anxious</div>
+            <div class="option" data-value="Restless">Restless</div>
+            <div class="option" data-value="Excited">Excited</div>
+        </div>
+
+        <h3>🔥 Very Strong Feelings</h3>
+        <div class="grid">
+            <div class="option" data-value="Angry">Angry</div>
+            <div class="option" data-value="Overwhelmed">Overwhelmed</div>
+            <div class="option" data-value="Panicked">Panicked</div>
+            <div class="option" data-value="Terrified">Terrified</div>
+            <div class="option" data-value="Out of Control">Out of Control</div>
+        </div>
+    </div>
+
+    <!-- Body Screen -->
+    <div id="body" class="screen">
+        <h2>What do you notice in your body?</h2>
+        <div class="helper-text">These are clues your body gives you. Pick any that feel true.</div>
+        <div class="grid">
+            <div class="option" data-value="Tense">Tense</div>
+            <div class="option" data-value="Shaky">Shaky</div>
+            <div class="option" data-value="Heavy">Heavy</div>
+            <div class="option" data-value="Warm/Hot">Warm / Hot</div>
+            <div class="option" data-value="Cold">Cold</div>
+            <div class="option" data-value="Numb">Numb</div>
+            <div class="option" data-value="Achy">Achy</div>
+            <div class="option" data-value="Nauseous">Nauseous</div>
+            <div class="option" data-value="Fluttery">Fluttery</div>
+            <div class="option" data-value="Comfortable">Comfortable</div>
+        </div>
+    </div>
+
+    <!-- Need Screen -->
+    <div id="need" class="screen">
+        <h2>What would help right now?</h2>
+        <div class="helper-text">It's okay to ask. Your teacher wants to know.</div>
+        <div class="grid">
+            <div class="option" data-value="Short Break">Short Break</div>
+            <div class="option" data-value="Movement">Movement</div>
+            <div class="option" data-value="Quiet Space">Quiet Space</div>
+            <div class="option" data-value="Grounding/Pressure">Grounding / Pressure</div>
+            <div class="option" data-value="Talk to Adult">Talk to an Adult</div>
+            <div class="option" data-value="Water or Snack">Water or Snack</div>
+        </div>
+    </div>
+
+    <!-- Strategy Screen -->
+    <div id="strategy" class="screen">
+        <h2>Try one of these</h2>
+        <div class="helper-text">Pick something that feels possible right now.</div>
+        <div class="grid" id="strategy-grid">
+            <!-- Will be filled dynamically -->
+        </div>
+
+        <div class="summary-panel" id="summaryPanel">
+            <strong>Your check-in summary:</strong>
+            <div id="summaryEmotions"></div>
+            <div id="summaryBody"></div>
+            <div id="summaryNeeds"></div>
+        </div>
+
+        <div style="text-align: center; margin: 20px 0;">
+            <div class="button" onclick="window.sendToTeacher()">Share with my teacher</div>
+        </div>
+    </div>
+
+    <!-- Simple Mode Screens -->
+    <div id="simple" class="screen">
+        <h2>Pick what you feel</h2>
+        <div class="grid">
+            <div class="option" data-value="Sad">Sad</div>
+            <div class="option" data-value="Angry">Angry</div>
+            <div class="option" data-value="Worried">Worried</div>
+            <div class="option" data-value="Tired">Tired</div>
+        </div>
+    </div>
+
+    <div id="simpleNeed" class="screen">
+        <h2>I need…</h2>
+        <div class="grid">
+            <div class="option" data-value="Break">Break</div>
+            <div class="option" data-value="Help">Help</div>
+            <div class="option" data-value="Move">Move</div>
+            <div class="option" data-value="Quiet">Quiet</div>
+        </div>
+    </div>
+
+    <!-- Bottom Navigation (fixed) -->
+    <div class="bottom-nav">
+        <div class="nav-left">
+            <div class="button secondary" onclick="window.goBack()">Back</div>
+        </div>
+        <div class="nav-right">
+            <div class="button" id="nextBtn" onclick="window.goNext()">Next</div>
+        </div>
+    </div>
+</div>
+
+<script>
+    // ---------- STATE MANAGEMENT ----------
+    const appState = {
+        currentScreen: 'home',
+        emotions: [],
+        body: [],
+        needs: [],
+        simpleEmotions: [],
+        simpleNeeds: []
+    };
+
+    // ---------- INITIALIZATION ----------
+    function initApp() {
+        // Remove any existing event listeners and add fresh ones
+        document.querySelectorAll('.option').forEach(opt => {
+            opt.onclick = handleOptionClick;
+        });
+        
+        // Set initial button states
+        updateNextButtonState();
+        
+        // Make sure navigation functions are globally available
+        window.navigateTo = navigateTo;
+        window.goBack = goBack;
+        window.goNext = goNext;
+        window.sendToTeacher = sendToTeacher;
+    }
+
+    // ---------- OPTION TOGGLE ----------
+    function handleOptionClick(e) {
+        const el = e.currentTarget;
+        el.classList.toggle('selected');
+
+        const screenId = appState.currentScreen;
+        const value = el.getAttribute('data-value') || el.innerText.trim();
+
+        // Update appState based on screen
+        switch(screenId) {
+            case 'emotion':
+                toggleArrayValue(appState.emotions, value);
+                break;
+            case 'body':
+                toggleArrayValue(appState.body, value);
+                break;
+            case 'need':
+                toggleArrayValue(appState.needs, value);
+                break;
+            case 'simple':
+                toggleArrayValue(appState.simpleEmotions, value);
+                break;
+            case 'simpleNeed':
+                toggleArrayValue(appState.simpleNeeds, value);
+                break;
+        }
+
+        updateNextButtonState();
+    }
+
+    function toggleArrayValue(arr, value) {
+        const index = arr.indexOf(value);
+        if (index === -1) {
+            arr.push(value);
+        } else {
+            arr.splice(index, 1);
+        }
+    }
+
+    function syncSelectionsFromState() {
+        document.querySelectorAll('.option').forEach(opt => opt.classList.remove('selected'));
+
+        const screenId = appState.currentScreen;
+        let selectedValues = [];
+
+        switch(screenId) {
+            case 'emotion': selectedValues = appState.emotions; break;
+            case 'body': selectedValues = appState.body; break;
+            case 'need': selectedValues = appState.needs; break;
+            case 'simple': selectedValues = appState.simpleEmotions; break;
+            case 'simpleNeed': selectedValues = appState.simpleNeeds; break;
+            default: return;
+        }
+
+        document.querySelectorAll(`#${screenId} .option`).forEach(opt => {
+            const val = opt.getAttribute('data-value') || opt.innerText.trim();
+            if (selectedValues.includes(val)) {
+                opt.classList.add('selected');
+            }
+        });
+    }
+
+    // ---------- NAVIGATION ----------
+    function navigateTo(screenId) {
+        console.log('Navigating to:', screenId); // For debugging
+        appState.currentScreen = screenId;
+
+        // Hide all screens, show current
+        document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+        const targetScreen = document.getElementById(screenId);
+        if (targetScreen) {
+            targetScreen.classList.add('active');
+        } else {
+            console.error('Screen not found:', screenId);
+            return;
+        }
+
+        syncSelectionsFromState();
+
+        if (screenId === 'strategy') {
+            populateStrategies();
+            updateSummaryPanel();
+        }
+
+        updateNextButtonState();
+    }
+
+    function goBack() {
+        const current = appState.currentScreen;
+        if (current === 'home') return;
+        
+        if (current === 'emotion') navigateTo('home');
+        else if (current === 'body') navigateTo('emotion');
+        else if (current === 'need') navigateTo('body');
+        else if (current === 'strategy') {
+            if (appState.simpleEmotions.length > 0) navigateTo('simpleNeed');
+            else navigateTo('need');
+        }
+        else if (current === 'simple') navigateTo('home');
+        else if (current === 'simpleNeed') navigateTo('simple');
+    }
+
+    function goNext() {
+        const current = appState.currentScreen;
+        
+        if (current === 'emotion') navigateTo('body');
+        else if (current === 'body') navigateTo('need');
+        else if (current === 'need') navigateTo('strategy');
+        else if (current === 'simple') navigateTo('simpleNeed');
+        else if (current === 'simpleNeed') navigateTo('strategy');
+        else if (current === 'strategy') navigateTo('home');
+    }
+
+    function updateNextButtonState() {
+        const nextBtn = document.getElementById('nextBtn');
+        if (!nextBtn) return;
+        
+        const current = appState.currentScreen;
+        let hasSelection = true;
+
+        if (current === 'emotion') hasSelection = appState.emotions.length > 0;
+        else if (current === 'body') hasSelection = appState.body.length > 0;
+        else if (current === 'need') hasSelection = appState.needs.length > 0;
+        else if (current === 'simple') hasSelection = appState.simpleEmotions.length > 0;
+        else if (current === 'simpleNeed') hasSelection = appState.simpleNeeds.length > 0;
+
+        if (hasSelection) {
+            nextBtn.removeAttribute('disabled');
+            nextBtn.style.opacity = '1';
+        } else {
+            nextBtn.setAttribute('disabled', 'disabled');
+            nextBtn.style.opacity = '0.5';
+        }
+    }
+
+    // ---------- STRATEGY PAGE ----------
+    function populateStrategies() {
+        const grid = document.getElementById('strategy-grid');
+        if (!grid) return;
+        
+        // Base strategies
+        let strategies = [
+            'Take 5 slow breaths',
+            'Press your feet into the floor',
+            'Squeeze your hands for 10 seconds',
+            'Stretch your shoulders',
+            'Name 3 things you can see',
+            'Slowly count backwards from 10'
+        ];
+
+        // Adapt based on selections
+        if (appState.emotions.includes('Anxious') || appState.emotions.includes('Worried')) {
+            strategies = [
+                '🐢 Breathe in for 4, out for 4',
+                '👣 Feel your feet on the floor',
+                '🤲 Rub your hands together slowly',
+                ...strategies.slice(0, 3)
+            ];
+        }
+        if (appState.needs.includes('Movement')) {
+            strategies = [
+                '🏃 Stand up and stretch',
+                '🚶 Walk to get water',
+                '🤸 Roll your shoulders',
+                ...strategies
+            ];
+        }
+
+        grid.innerHTML = '';
+        strategies.forEach(strat => {
+            const div = document.createElement('div');
+            div.className = 'option';
+            div.setAttribute('data-value', strat);
+            div.innerText = strat;
+            div.onclick = (e) => e.currentTarget.classList.toggle('selected');
+            grid.appendChild(div);
+        });
+    }
+
+    function updateSummaryPanel() {
+        const emotions = [...appState.emotions, ...appState.simpleEmotions].join(', ') || 'None selected';
+        const body = appState.body.join(', ') || 'None selected';
+        const needs = [...appState.needs, ...appState.simpleNeeds].join(', ') || 'None selected';
+
+        document.getElementById('summaryEmotions').innerHTML = `<strong>Feelings:</strong> ${emotions}`;
+        document.getElementById('summaryBody').innerHTML = `<strong>Body:</strong> ${body}`;
+        document.getElementById('summaryNeeds').innerHTML = `<strong>Needs:</strong> ${needs}`;
+    }
+
+    function sendToTeacher() {
+        const summary = `Student Check-In:
+😊 Feelings: ${appState.emotions.join(', ') || 'None'}
+👤 Body: ${appState.body.join(', ') || 'None'}
+💭 Needs: ${appState.needs.join(', ') || 'None'}`;
+        
+        alert('🔔 Teacher would be notified in the real app:\n\n' + summary);
+    }
+
+    // Start the app when page loads
+    window.onload = function() {
+        initApp();
+        navigateTo('home');
+    };
+</script>
+</body>
+</html>
